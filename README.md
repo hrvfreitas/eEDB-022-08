@@ -2,6 +2,10 @@
 
 Disciplina **eEDB-011 — Ingestão de Dados** (PECE / Escola Politécnica da USP)
 Prof. Leandro Mendes Ferreira
+Alunos
+Antonio Daniel de Souza Linhares 
+Yuri Alexandre Barbosa Rodrigues 
+Hercules Ramos Veloso de Freitas
 
 ## Objetivo
 
