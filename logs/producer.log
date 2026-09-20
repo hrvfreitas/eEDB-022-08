@@ -1,0 +1,19 @@
+{"timestamp": "2026-09-20T23:27:29.759505+00:00", "level": "INFO", "component": "producer", "message": "producer_iniciado", "topico": "edb022.reclamacoes", "bootstrap_servers": "localhost:9092", "diretorio_entrada": "data/reclamacoes", "dry_run": false}
+{"timestamp": "2026-09-20T23:27:29.767941+00:00", "level": "INFO", "component": "producer", "message": "arquivo_lido", "arquivo": "2021_tri_01.csv", "registros": 105}
+{"timestamp": "2026-09-20T23:27:29.772123+00:00", "level": "INFO", "component": "producer", "message": "arquivo_lido", "arquivo": "2021_tri_02.csv", "registros": 111}
+{"timestamp": "2026-09-20T23:27:29.776128+00:00", "level": "INFO", "component": "producer", "message": "arquivo_lido", "arquivo": "2021_tri_03.csv", "registros": 113}
+{"timestamp": "2026-09-20T23:27:29.780324+00:00", "level": "INFO", "component": "producer", "message": "arquivo_lido", "arquivo": "2021_tri_04.csv", "registros": 135}
+{"timestamp": "2026-09-20T23:27:29.784476+00:00", "level": "INFO", "component": "producer", "message": "arquivo_lido", "arquivo": "2022_tri_01.csv", "registros": 137}
+{"timestamp": "2026-09-20T23:27:29.788703+00:00", "level": "INFO", "component": "producer", "message": "arquivo_lido", "arquivo": "2022_tri_03.csv", "registros": 163}
+{"timestamp": "2026-09-20T23:27:29.792863+00:00", "level": "INFO", "component": "producer", "message": "arquivo_lido", "arquivo": "2022_tri_04.csv", "registros": 154}
+{"timestamp": "2026-09-20T23:27:29.807995+00:00", "level": "INFO", "component": "producer", "message": "carga_concluida", "total_registros": 918}
+{"timestamp": "2026-09-20T23:27:34.924703+00:00", "level": "INFO", "component": "producer", "message": "progresso_envio", "enviadas": 100, "total": 918, "percentual": 10.9}
+{"timestamp": "2026-09-20T23:27:39.990536+00:00", "level": "INFO", "component": "producer", "message": "progresso_envio", "enviadas": 200, "total": 918, "percentual": 21.8}
+{"timestamp": "2026-09-20T23:27:45.051294+00:00", "level": "INFO", "component": "producer", "message": "progresso_envio", "enviadas": 300, "total": 918, "percentual": 32.7}
+{"timestamp": "2026-09-20T23:27:50.116318+00:00", "level": "INFO", "component": "producer", "message": "progresso_envio", "enviadas": 400, "total": 918, "percentual": 43.6}
+{"timestamp": "2026-09-20T23:27:55.173414+00:00", "level": "INFO", "component": "producer", "message": "progresso_envio", "enviadas": 500, "total": 918, "percentual": 54.5}
+{"timestamp": "2026-09-20T23:28:00.237843+00:00", "level": "INFO", "component": "producer", "message": "progresso_envio", "enviadas": 600, "total": 918, "percentual": 65.4}
+{"timestamp": "2026-09-20T23:28:05.298056+00:00", "level": "INFO", "component": "producer", "message": "progresso_envio", "enviadas": 700, "total": 918, "percentual": 76.3}
+{"timestamp": "2026-09-20T23:28:10.363398+00:00", "level": "INFO", "component": "producer", "message": "progresso_envio", "enviadas": 800, "total": 918, "percentual": 87.1}
+{"timestamp": "2026-09-20T23:28:15.425930+00:00", "level": "INFO", "component": "producer", "message": "progresso_envio", "enviadas": 900, "total": 918, "percentual": 98.0}
+{"timestamp": "2026-09-20T23:28:16.389930+00:00", "level": "INFO", "component": "producer", "message": "producer_finalizado", "total_enviado": 918, "topico": "edb022.reclamacoes", "duracao_s": 46.63, "vazao_msg_s": 19.7}

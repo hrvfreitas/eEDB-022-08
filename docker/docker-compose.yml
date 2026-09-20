@@ -1,0 +1,71 @@
+version: "3.8"
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    container_name: edb022-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: edb022-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      # Mantido por conveniencia (ex.: testes com outros topicos), mas o
+      # topico usado por este projeto e criado explicitamente pelo servico
+      # `kafka-init` abaixo — ver nota em "Por que um kafka-init?".
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+
+  # Cria o topico `edb022.reclamacoes` assim que o broker fica pronto e
+  # depois encerra (exit 0). Necessario porque o Structured Streaming do
+  # Spark descobre offsets via AdminClient (`KafkaOffsetReaderAdmin`), cujo
+  # `describeTopics()` NAO aciona a auto-criacao de topicos — mesmo com
+  # `KAFKA_AUTO_CREATE_TOPICS_ENABLE=true` no broker. Sem este servico, o
+  # consumidor falha com `UnknownTopicOrPartitionException` caso seja a
+  # primeira execucao (nenhum produtor publicou nada ainda).
+  kafka-init:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: edb022-kafka-init
+    depends_on:
+      - kafka
+    restart: "no"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        echo "[kafka-init] Aguardando o broker ficar pronto..."
+        until kafka-topics --bootstrap-server kafka:9092 --list > /dev/null 2>&1; do
+          sleep 2
+        done
+        echo "[kafka-init] Broker pronto. Criando o topico edb022.reclamacoes (se ainda nao existir)..."
+        kafka-topics --bootstrap-server kafka:9092 \
+          --create --if-not-exists \
+          --topic edb022.reclamacoes \
+          --partitions 1 \
+          --replication-factor 1
+        echo "[kafka-init] Topico pronto:"
+        kafka-topics --bootstrap-server kafka:9092 --describe --topic edb022.reclamacoes
+
+  postgres:
+    image: postgres:16
+    container_name: edb022-postgres-atv8
+    environment:
+      POSTGRES_DB: case_dados
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./init-db:/docker-entrypoint-initdb.d
+      - pgdata_atv8:/var/lib/postgresql/data
+
+volumes:
+  pgdata_atv8:
