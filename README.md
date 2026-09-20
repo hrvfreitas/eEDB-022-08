@@ -376,9 +376,9 @@ configurado no sistema operacional. Isso já está em dois lugares:
   `spark.driver.extraJavaOptions`/`spark.executor.extraJavaOptions`, para
   quem não usa `run_consumer.sh`.
 
-Se por algum motivo você continuar vendo esse erro específico (com outro
-nome de timezone na mensagem), o problema é o mesmo: o timezone padrão da
-sua máquina não existe no catálogo do Postgres. Confirme rodando:
+Se repetir este erro específico (com outro nome de timezone na mensagem), o 
+problema é o mesmo: o timezone padrão da sua máquina não existe no catálogo do Postgres. 
+Confirme rodando:
 
 ```bash
 python3 -c "import time; print(time.tzname)"
